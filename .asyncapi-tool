@@ -1,0 +1,16 @@
+title: SaaSCity AsyncAPI Launch Events
+description: AsyncAPI 3.0 event specification and zero-dependency CLI validator for SaaS launch, directory submission verification, and SEO readiness webhook pipelines.
+links:
+  websiteUrl: https://saascity.io
+  docsUrl: https://saascity.io/mcp
+  repoUrl: https://github.com/nyyhao/saascity-asyncapi-launch-events
+filters:
+  language: Python
+  technology:
+    - Python
+    - YAML
+  categories:
+    - validator
+    - api
+    - cli
+  hasCommercial: false

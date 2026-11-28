@@ -1,0 +1,8 @@
+{
+  "eventId": "evt_01JDR4AUDIT00003",
+  "eventType": "seo.audit.completed",
+  "occurredAt": "2026-11-27T12:10:00Z",
+  "url": "https://saascity.io",
+  "score": 96,
+  "passed": true
+}

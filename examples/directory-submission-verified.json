@@ -1,0 +1,8 @@
+{
+  "eventId": "evt_01JDR4VERIFY0002",
+  "eventType": "directory.submission.verified",
+  "occurredAt": "2026-11-27T12:05:00Z",
+  "domain": "saascity.io",
+  "status": "verified",
+  "httpStatus": 200
+}

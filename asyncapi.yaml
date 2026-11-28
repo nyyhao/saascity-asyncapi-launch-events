@@ -1,0 +1,148 @@
+asyncapi: 3.0.0
+info:
+  title: SaaSCity Launch & Directory Webhook Events
+  version: 1.0.0
+  description: >-
+    Event-driven webhook contract for SaaS launch publishing, directory
+    submission verification, and automated launch-readiness SEO audits.
+  contact:
+    name: SaaSCity
+    url: https://saascity.io
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+defaultContentType: application/json
+servers:
+  production:
+    host: saascity.io
+    pathname: /api/webhooks
+    protocol: https
+    description: Production HTTPS webhook delivery endpoint.
+channels:
+  launchPublished:
+    address: launch.published
+    description: Emitted when a SaaS product launch goes live in the directory.
+    messages:
+      launchPublishedMessage:
+        $ref: '#/components/messages/LaunchPublished'
+  directorySubmissionVerified:
+    address: directory.submission.verified
+    description: Emitted when a submitted SaaS listing passes automated URL and metadata verification.
+    messages:
+      directorySubmissionVerifiedMessage:
+        $ref: '#/components/messages/DirectorySubmissionVerified'
+  seoAuditCompleted:
+    address: seo.audit.completed
+    description: Emitted when a launch-readiness SEO and crawler audit completes.
+    messages:
+      seoAuditCompletedMessage:
+        $ref: '#/components/messages/SeoAuditCompleted'
+operations:
+  sendLaunchPublished:
+    action: send
+    channel:
+      $ref: '#/channels/launchPublished'
+    summary: Publish notification when a product launch becomes publicly indexed.
+  sendDirectorySubmissionVerified:
+    action: send
+    channel:
+      $ref: '#/channels/directorySubmissionVerified'
+    summary: Publish notification when a directory submission is verified.
+  sendSeoAuditCompleted:
+    action: send
+    channel:
+      $ref: '#/channels/seoAuditCompleted'
+    summary: Publish notification with launch-readiness audit score and check statuses.
+components:
+  messages:
+    LaunchPublished:
+      name: LaunchPublished
+      title: Product Launch Published
+      contentType: application/json
+      payload:
+        type: object
+        required:
+          - eventId
+          - eventType
+          - occurredAt
+          - productSlug
+          - productUrl
+        properties:
+          eventId:
+            type: string
+            description: Unique event identifier (UUID or ULID).
+          eventType:
+            type: string
+            const: launch.published
+          occurredAt:
+            type: string
+            format: date-time
+          productSlug:
+            type: string
+          productUrl:
+            type: string
+            format: uri
+          listingUrl:
+            type: string
+            format: uri
+    DirectorySubmissionVerified:
+      name: DirectorySubmissionVerified
+      title: Directory Submission Verified
+      contentType: application/json
+      payload:
+        type: object
+        required:
+          - eventId
+          - eventType
+          - occurredAt
+          - domain
+          - status
+        properties:
+          eventId:
+            type: string
+          eventType:
+            type: string
+            const: directory.submission.verified
+          occurredAt:
+            type: string
+            format: date-time
+          domain:
+            type: string
+          status:
+            type: string
+            enum:
+              - verified
+              - rejected
+          httpStatus:
+            type: integer
+    SeoAuditCompleted:
+      name: SeoAuditCompleted
+      title: Launch SEO Audit Completed
+      contentType: application/json
+      payload:
+        type: object
+        required:
+          - eventId
+          - eventType
+          - occurredAt
+          - url
+          - score
+          - passed
+        properties:
+          eventId:
+            type: string
+          eventType:
+            type: string
+            const: seo.audit.completed
+          occurredAt:
+            type: string
+            format: date-time
+          url:
+            type: string
+            format: uri
+          score:
+            type: integer
+            minimum: 0
+            maximum: 100
+          passed:
+            type: boolean
